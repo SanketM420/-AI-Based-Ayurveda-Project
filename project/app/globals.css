@@ -1,0 +1,267 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  /* Extra small devices (phones, 480px and down) */
+  @media (max-width: 480px) {
+    .xs\:text-xs {
+      font-size: 0.75rem;
+      line-height: 1rem;
+    }
+    
+    .xs\:text-sm {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+    
+    .xs\:p-1 {
+      padding: 0.25rem;
+    }
+    
+    .xs\:p-2 {
+      padding: 0.5rem;
+    }
+    
+    .xs\:m-1 {
+      margin: 0.25rem;
+    }
+    
+    .xs\:m-2 {
+      margin: 0.5rem;
+    }
+  }
+}
+
+/* Custom styles for star ratings */
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+}
+
+.star-rating svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-right: 0.125rem;
+}
+
+.star-rating svg:last-child {
+  margin-right: 0;
+}
+
+/* Larger star ratings for form */
+.star-rating-large svg {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 768px) {
+  .star-rating-large svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.125rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .star-rating-large svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-right: 0.1rem;
+  }
+}
+
+.star-rating-large svg:last-child {
+  margin-right: 0;
+}
+
+/* Selected star highlight */
+.star-rating svg.ring-2 {
+  border-radius: 20%;
+}
+
+/* Responsive grid adjustments */
+.grid-responsive-sm {
+  display: grid;
+  gap: 1rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .grid-responsive-sm {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-responsive-sm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Center content */
+.center-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.full-width-section {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Card styles */
+.card-flexible {
+  background: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .card-flexible {
+    padding: 1.5rem;
+  }
+}
+
+.card-flexible:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Spacing adjustments */
+.spacing-flexible {
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 768px) {
+  .spacing-flexible {
+    margin-bottom: 0;
+  }
+}
+
+/* Button styles */
+.btn-flexible {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .btn-flexible {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .btn-flexible {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Responsive typography */
+.responsive-heading {
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+@media (min-width: 640px) {
+  .responsive-heading {
+    font-size: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-heading {
+    font-size: 1.875rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .responsive-heading {
+    font-size: 2.25rem;
+  }
+}
+
+/* Responsive padding */
+.responsive-padding {
+  padding: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-padding {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-padding {
+    padding: 2rem;
+  }
+}
+
+/* Responsive margin */
+.responsive-margin {
+  margin: 1rem;
+}
+
+@media (min-width: 640px) {
+  .responsive-margin {
+    margin: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .responsive-margin {
+    margin: 2rem;
+  }
+}
+
+/* Container responsive */
+.container-responsive {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .container-responsive {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-responsive {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-responsive {
+    padding-left: 2rem;
+    padding-right: 2rem;
+    max-width: 1024px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-responsive {
+    max-width: 1280px;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container-responsive {
+    max-width: 1536px;
+  }
+}

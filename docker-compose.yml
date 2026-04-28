@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./project
+    ports:
+      - "3000:80"
+    depends_on:
+      - django-backend
+      - express-server
+
+  django-backend:
+    build:
+      context: ./django_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DJANGO_SECRET_KEY=your-secret-key-here
+      - DJANGO_DEBUG=True
+      - DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+      - CLIENT_ORIGIN=http://localhost:3000
+    volumes:
+      - ./django_backend:/app
+
+  express-server:
+    build:
+      context: ./server
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - CLIENT_ORIGIN=http://localhost:3000
+    volumes:
+      - ./server:/app
